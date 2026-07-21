@@ -1,5 +1,7 @@
 // src/exercises/lesson-03/BugProps.jsx
 
+import { useState } from 'react';
+
 /*
   BUG #3 — Props Not Updating
 
@@ -13,10 +15,11 @@
 */
 
 export default function BugProps({ name = 'friend' }) {
-  let message = 'Hello, ' + name;
+  const [message, setMessage] = useState('Hello, ' + name);
 
   function handleChange() {
-    message = 'Hi, ' + name + '!';
+    let newMessage = 'Hi, ' + name + '!';
+    setMessage(newMessage);
   }
 
   return (
@@ -28,4 +31,6 @@ export default function BugProps({ name = 'friend' }) {
 }
 
 // Explanation:
-// (Write your explanation here)
+// message is being tracked as variable that is not tracked by React.
+// React tracks by useState, so, I converted the message to state message
+// and update the message with using setMessage.

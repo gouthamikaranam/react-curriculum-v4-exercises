@@ -15,10 +15,12 @@ export default function BugEffectLoop() {
 
   useEffect(() => {
     setCount(count + 1);
-  });
+  }, []);
 
   return <p>Bug 1 Count: {count}</p>;
 }
 
 // Explanation:
-// (Write your explanation here)
+// If we don't pass any dependencies to the useEffect, it will execute on every render.
+// As we want to render only once, we added a dependency on empty array/[], so it only
+// executes once on mounting.
