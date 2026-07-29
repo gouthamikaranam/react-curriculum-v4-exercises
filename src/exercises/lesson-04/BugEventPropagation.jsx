@@ -6,8 +6,9 @@ export default function BugEventPropagation() {
     alert("RED BOX CLICKED ❌ Don't show me!");
   }
 
-  function handleInnerClick() {
+  function handleInnerClick(event) {
     alert('Button Clicked ✅');
+    event.stopPropagation();
   }
 
   return (
@@ -22,3 +23,9 @@ export default function BugEventPropagation() {
     </>
   );
 }
+
+// The problem: Clicking the button also triggers the outer div's click,
+// because clicks "bubble up" from child to parent by default.
+// So both alerts show up.
+// Fix: Call event.stopPropagation() inside the inner click handler —
+// it stops the click from bubbling up, so only the button's alert fires.
